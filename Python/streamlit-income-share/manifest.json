@@ -6,7 +6,7 @@
     "entrypoint": "app"
   },
   "python": {
-    "version": "3.12.6",
+    "version": "3.14.11",
     "package_manager": {
       "name": "pip",
       "version": "25.3",
@@ -15,39 +15,39 @@
   },
   "environment": {
     "python": {
-      "requires": "~=3.12.0"
+      "requires": "~=3.14.0"
     }
   },
   "files": {
     "requirements.txt": {
-      "checksum": "51b7246065dda7201c7a0dc6a5747396"
+      "checksum": "fee85fd6f6271d8f5f5075e95bb896e1"
     },
     ".internal.yml": {
-      "checksum": "2f90b85c7f6ac8cc17e41e959562adc7"
+      "checksum": "f1fff527b600fbc9329f00b260a1fc9f"
     },
     ".python-version": {
-      "checksum": "3a5333c73fad4f4e1dc6297c242f4a2a"
+      "checksum": "9e0dac68cad89737967a561061812505"
     },
     "README.md": {
-      "checksum": "497bd6d2a34ecc5d56527dfb306e2b72"
+      "checksum": "d918b4318a14d8fda6259e97f0659597"
     },
     "app.py": {
-      "checksum": "cc4fd454102da8ae1c154206c8b6e512"
+      "checksum": "2b45ae76a59492827ba0370737a2a3d5"
     },
     "data.csv": {
-      "checksum": "2a027d811327d9d70ff41c3d7cdc8435"
+      "checksum": "8da5e3f4e5d46c024310cd04354f81bd"
     },
     "pyproject.toml": {
       "checksum": "2903a3b7c08f50e5effc178bdf4be997"
     },
     "requirements.in": {
-      "checksum": "218a64464e8b1df4fbb88c8ded70dbbc"
+      "checksum": "1dd8d283deaba5b75c5a25552fd897b2"
     },
     "streamlit-income-share.png": {
       "checksum": "4870b5dc9d209e007b8f5d4d627a0a5a"
     },
     "uv.lock": {
-      "checksum": "e60c5f8776f2b7e5f645a814bf1ef283"
+      "checksum": "887392069544ebb3c71054f345edbd36"
     }
   }
 }

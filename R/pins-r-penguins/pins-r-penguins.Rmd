@@ -42,7 +42,7 @@ board <- pins::board_connect(auth = "envvar")
 board |> 
   pins::pin_write(
     penguins,
-    name = paste0(Sys.getenv("USER"), "/penguins_pins_r"),
+    name = "penguins_pins_r",
     type = "csv",
     force_identical_write = TRUE
   )
@@ -60,7 +60,7 @@ You can easily read the data into R using pins:
 board <- pins::board_connect(auth = "envvar")
 
 board |> 
-  pins::pin_read(paste0(Sys.getenv("USER"), "/penguins_pins_r")) |> 
+  pins::pin_read("penguins_pins_r") |> 
   dplyr::glimpse()
 ```
 

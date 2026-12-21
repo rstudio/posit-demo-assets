@@ -12,6 +12,8 @@ pip install -r requirements.txt
 python train.py
 ```
 
+`train.py` retrains the model in `model/`. It downloads the [IMDB movie reviews dataset](https://ai.stanford.edu/~amaas/data/sentiment/) (about 80 MB) the first time it runs.
+
 ## Usage
 
 ### The uv way

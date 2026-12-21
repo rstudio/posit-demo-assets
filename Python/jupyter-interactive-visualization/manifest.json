@@ -6,7 +6,7 @@
     "entrypoint": "jupyter-interactive-visualization.ipynb"
   },
   "python": {
-    "version": "3.12.6",
+    "version": "3.14.11",
     "package_manager": {
       "name": "pip",
       "version": "25.3",
@@ -15,15 +15,15 @@
   },
   "environment": {
     "python": {
-      "requires": "~=3.12.0"
+      "requires": "~=3.14.0"
     }
   },
   "files": {
     "jupyter-interactive-visualization.ipynb": {
-      "checksum": "769497ef33c5da9878e1044527c42794"
+      "checksum": "8671b36996277b09affca0c6161d7739"
     },
     "requirements.txt": {
-      "checksum": "2234baee6820ad6cdfa674b8d7cad9a7"
+      "checksum": "f1ab87720d8a295c8ac1ad77481648c6"
     }
   }
 }

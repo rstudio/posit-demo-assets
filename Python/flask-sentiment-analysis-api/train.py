@@ -1,118 +1,94 @@
-from __future__ import unicode_literals, print_function
-import plac
+"""Train the sentiment model in model/ on the IMDB movie reviews dataset."""
+
 import random
+import tarfile
+import tempfile
+import urllib.request
 from pathlib import Path
-import thinc.extra.datasets
 
 import spacy
-from spacy.util import minibatch, compounding
+from spacy.training import Example
+from spacy.util import compounding, fix_random_seed, minibatch
 
-def load_data(limit=0, split=0.8):
-    """Load data from the IMDB dataset."""
-    # Partition off part of the train data for evaluation
-    train_data, _ = thinc.extra.datasets.imdb()
-    random.shuffle(train_data)
-    train_data = train_data[-limit:]
-    texts, labels = zip(*train_data)
-    cats = [{'POSITIVE': bool(y)} for y in labels]
-    split = int(len(train_data) * split)
-    return (texts[:split], cats[:split]), (texts[split:], cats[split:])
+DATA_URL = "https://ai.stanford.edu/~amaas/data/sentiment/aclImdb_v1.tar.gz"
+OUTPUT_DIR = Path("model")
+N_TEXTS = 5000
+N_ITER = 8
+SEED = 0
 
-def evaluate(tokenizer, textcat, texts, cats):
-    docs = (tokenizer(text) for text in texts)
-    tp = 0.0   # True positives
-    fp = 1e-8  # False positives
-    fn = 1e-8  # False negatives
-    tn = 0.0   # True negatives
-    for i, doc in enumerate(textcat.pipe(docs)):
-        gold = cats[i]
-        for label, score in doc.cats.items():
-            if label not in gold:
-                continue
-            if score >= 0.5 and gold[label] >= 0.5:
-                tp += 1.
-            elif score >= 0.5 and gold[label] < 0.5:
-                fp += 1.
-            elif score < 0.5 and gold[label] < 0.5:
-                tn += 1
-            elif score < 0.5 and gold[label] >= 0.5:
-                fn += 1
-    precision = tp / (tp + fp)
-    recall = tp / (tp + fn)
-    try:
-        f_score = 2 * (precision * recall) / (precision + recall)
-    except ZeroDivisionError:
-        print("Warning! Zero Division Error, setting f_score to 1")
-        f_score = 1
-    return {'textcat_p': precision, 'textcat_r': recall, 'textcat_f': f_score}
 
-nlp = spacy.blank('en')  # create blank Language class
-print("Created blank 'en' model")
+def load_data(limit, split=0.8):
+    """Download the IMDB training reviews and split them into train and dev."""
+    archive = Path(tempfile.gettempdir()) / "aclImdb_v1.tar.gz"
+    if not archive.exists():
+        print("Downloading", DATA_URL)
+        partial = archive.with_suffix(".part")
+        urllib.request.urlretrieve(DATA_URL, partial)
+        partial.rename(archive)
 
-# add the text classifier to the pipeline if it doesn't exist
-# nlp.create_pipe works for built-ins that are registered with spaCy
-if 'textcat' not in nlp.pipe_names:
-    textcat = nlp.create_pipe('textcat')
-    nlp.add_pipe(textcat, last=True)
-    # otherwise, get it, so we can add labels to it
-else:
-    textcat = nlp.get_pipe('textcat')
+    # Read the reviews straight from the archive without extracting it
+    reviews = []
+    with tarfile.open(archive) as tar:
+        for member in tar:
+            parts = member.name.split("/")
+            if len(parts) == 4 and parts[1] == "train" and parts[2] in ("pos", "neg"):
+                text = tar.extractfile(member).read().decode("utf-8")
+                reviews.append((member.name, text, parts[2] == "pos"))
 
-# add label to text classifier
-textcat.add_label('POSITIVE')
+    reviews.sort()
+    random.shuffle(reviews)
+    data = [(text, {"cats": {"POSITIVE": float(pos)}}) for _, text, pos in reviews[:limit]]
+    split = int(len(data) * split)
+    return data[:split], data[split:]
 
-n_texts=1000
-# load the IMDB dataset
-print("Loading IMDB data...")
-(train_texts, train_cats), (dev_texts, dev_cats) = load_data(limit=n_texts)
-print("Using {} examples ({} training, {} evaluation)"
-      .format(n_texts, len(train_texts), len(dev_texts)))
-train_data = list(zip(train_texts,
-                  [{'cats': cats} for cats in train_cats]))
 
-n_iter=20
-# get names of other pipes to disable them during training
-other_pipes = [pipe for pipe in nlp.pipe_names if pipe != 'textcat']
-with nlp.disable_pipes(*other_pipes):  # only train textcat
-    optimizer = nlp.begin_training()
+def evaluate(nlp, data):
+    """Return the share of reviews classified correctly."""
+    docs = nlp.pipe(text for text, _ in data)
+    correct = sum(
+        (doc.cats["POSITIVE"] >= 0.5) == (gold["cats"]["POSITIVE"] >= 0.5)
+        for doc, (_, gold) in zip(docs, data)
+    )
+    return correct / len(data)
+
+
+def main():
+    fix_random_seed(SEED)
+
+    nlp = spacy.blank("en")
+    # textcat_multilabel allows a single label; textcat requires at least two
+    textcat = nlp.add_pipe("textcat_multilabel")
+    textcat.add_label("POSITIVE")
+
+    print("Loading IMDB data...")
+    train_data, dev_data = load_data(N_TEXTS)
+    print(f"Using {len(train_data)} training and {len(dev_data)} evaluation examples")
+
+    examples = [Example.from_dict(nlp.make_doc(text), gold) for text, gold in train_data]
+    optimizer = nlp.initialize(lambda: examples)
+
     print("Training the model...")
-    print('{:^5}\t{:^5}\t{:^5}\t{:^5}'.format('LOSS', 'P', 'R', 'F'))
-    for i in range(n_iter):
+    for i in range(N_ITER):
+        random.shuffle(examples)
         losses = {}
-        # batch up the examples using spaCy's minibatch
-        batches = minibatch(train_data, size=compounding(4., 32., 1.001))
-        for batch in batches:
-            texts, annotations = zip(*batch)
-            nlp.update(texts, annotations, sgd=optimizer, drop=0.2,
-                       losses=losses)
-        with textcat.model.use_params(optimizer.averages):
-            # evaluate on the dev data split off in load_data()
-            scores = evaluate(nlp.tokenizer, textcat, dev_texts, dev_cats)
-        print('{0:.3f}\t{1:.3f}\t{2:.3f}\t{3:.3f}'  # print a simple table
-              .format(losses['textcat'], scores['textcat_p'],
-                      scores['textcat_r'], scores['textcat_f']))
+        for batch in minibatch(examples, size=compounding(4.0, 32.0, 1.001)):
+            nlp.update(batch, sgd=optimizer, drop=0.2, losses=losses)
+        with nlp.use_params(optimizer.averages):
+            accuracy = evaluate(nlp, dev_data)
+        print(f"{i + 1:>2}  loss={losses['textcat_multilabel']:.3f}  accuracy={accuracy:.3f}")
 
-test_text_neg = "This movie was an terrible, awful rehash of past movies. I will never watch it again."
-doc = nlp(test_text_neg)
-print(test_text_neg, "\n", doc.cats)
-
-test_text_pos = "This great movie was a wonderful remake of the original version. I loved it!"
-doc = nlp(test_text_pos)
-print(test_text_pos, "\n", doc.cats)
-
-output_dir = "model"
-
-if output_dir is not None:
-    output_dir = Path(output_dir)
-    if not output_dir.exists():
-        output_dir.mkdir()
     with nlp.use_params(optimizer.averages):
-        nlp.to_disk(output_dir)
-    print("Saved model to directory:", output_dir)
+        nlp.to_disk(OUTPUT_DIR)
+    print("Saved model to directory:", OUTPUT_DIR)
 
-print("Loading from", output_dir)
-nlp2 = spacy.load(output_dir)
-doc2 = nlp2(test_text_neg)
-print(test_text_neg, "\n", doc2.cats)
-doc3 = nlp2(test_text_pos)
-print(test_text_pos, "\n", doc3.cats)
+    nlp = spacy.load(OUTPUT_DIR)
+    for text in (
+        "This movie was a terrible, awful rehash of past movies. I will never watch it again.",
+        "This great movie was a wonderful remake of the original version. I loved it!",
+        "This is a wonderful movie!",
+    ):
+        print(text, nlp(text).cats)
+
+
+if __name__ == "__main__":
+    main()

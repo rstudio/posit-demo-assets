@@ -47,12 +47,10 @@ board <- pins::board_connect(auth = "envvar")
 
 # Troubleshooting: errors can come up if the user doesn't match the Connect user, or if there is a piece of content on connect that already has that name
 
-user <- Sys.getenv("USER") # rstudio-connect. or your admin user, etc
-
 board |> 
   pins::pin_write(
     penguins,
-    name = paste0(user, "/penguins_pins_r"),
+    name = "penguins_pins_r",
     type = "csv",
     force_identical_write = TRUE
   )
@@ -70,7 +68,7 @@ You can easily read the data into R using pins:
 board <- pins::board_connect(auth = "envvar")
 
 df <- board |> 
-  pins::pin_read(paste0(user, "/penguins_pins_r")) |> 
+  pins::pin_read("penguins_pins_r") |> 
   dplyr::glimpse()
 
 head(df, 6)
