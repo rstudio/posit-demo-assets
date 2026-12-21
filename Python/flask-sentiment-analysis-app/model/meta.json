@@ -1,29 +1,33 @@
 {
   "lang":"en",
-  "name":"model",
+  "name":"pipeline",
   "version":"0.0.0",
-  "spacy_version":">=2.3.7",
+  "spacy_version":">=3.8.21,<3.9.0",
   "description":"",
   "author":"",
   "email":"",
   "url":"",
   "license":"",
-  "spacy_git_version":"cae72e46d",
+  "spacy_git_version":"cb8edd4",
   "vectors":{
     "width":0,
     "vectors":0,
     "keys":0,
-    "name":"spacy_pretrained_vectors"
-  },
-  "pipeline":[
-    "textcat"
-  ],
-  "factories":{
-    "textcat":"textcat"
+    "name":null,
+    "mode":"default"
   },
   "labels":{
-    "textcat":[
+    "textcat_multilabel":[
       "POSITIVE"
     ]
-  }
+  },
+  "pipeline":[
+    "textcat_multilabel"
+  ],
+  "components":[
+    "textcat_multilabel"
+  ],
+  "disabled":[
+
+  ]
 }

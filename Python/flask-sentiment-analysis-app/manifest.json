@@ -14,47 +14,50 @@
     }
   },
   "files": {
-    "requirements.txt": {
-      "checksum": "0a115e103b8c55f6b7e0bab22edc7782"
-    },
     ".python-version": {
       "checksum": "9e0dac68cad89737967a561061812505"
     },
     "README.md": {
-      "checksum": "61897205d38fae2d88517ec1220d3711"
+      "checksum": "dad6c59b6a32602c625ee47774304b28"
     },
     "app.py": {
       "checksum": "93f287990eb3003c4adf5a734f99c8fb"
     },
+    "model/config.cfg": {
+      "checksum": "f58af322b11bf0662dd06411fde324cf"
+    },
     "model/meta.json": {
-      "checksum": "dac5074cb7cf0a693e3652287b48c43b"
+      "checksum": "f5460a96864014465be5401bba8de24d"
     },
-    "model/textcat/cfg": {
-      "checksum": "5835120c39c78ed403eac787c37e532e"
+    "model/textcat_multilabel/cfg": {
+      "checksum": "8912bc0bf8504aa3066c09a4fee1e7f2"
     },
-    "model/textcat/model": {
-      "checksum": "0b84af4344ed355268f8cc9421df2dff"
+    "model/textcat_multilabel/model": {
+      "checksum": "17988d59948f246390e0b207f73aa3ea"
     },
     "model/tokenizer": {
-      "checksum": "45838f5fb248489823a625c0bfedbdd8"
+      "checksum": "983e9e46f08412955a11608586d2c6a2"
     },
     "model/vocab/key2row": {
       "checksum": "8d39dd7eef115ea6975446ef4082951f"
     },
-    "model/vocab/lexemes.bin": {
-      "checksum": "69e670f7fe63515625918eee8e080742"
-    },
     "model/vocab/lookups.bin": {
-      "checksum": "0072b6791ad7eebbe5562967d6a22c07"
+      "checksum": "8d39dd7eef115ea6975446ef4082951f"
     },
     "model/vocab/strings.json": {
-      "checksum": "65170e38b714b116c8c0f4bcaf6ef47e"
+      "checksum": "c57c94689008cfa66518a704fbc71a96"
     },
     "model/vocab/vectors": {
       "checksum": "63fd11f249a725dee9c2941b339ea037"
     },
+    "model/vocab/vectors.cfg": {
+      "checksum": "03ad37090df307326f6832abdc1062ab"
+    },
     "pyproject.toml": {
       "checksum": "fd161da230bde592bb4bb23d1ca37317"
+    },
+    "requirements.txt": {
+      "checksum": "0a115e103b8c55f6b7e0bab22edc7782"
     },
     "static/css/landing-page.css": {
       "checksum": "a3e8907479702059069af23513f5cd21"
@@ -255,7 +258,7 @@
       "checksum": "b4f15bdc8addc153315f167548aada9e"
     },
     "train.py": {
-      "checksum": "01a48fac33a8ddac5597a7b6c4df687e"
+      "checksum": "be097160736ca9a650c6ad0b59d79615"
     },
     "uv.lock": {
       "checksum": "60082a85f0365c7bde3ec992cd4236f5"
