@@ -11,7 +11,7 @@
     ]
   },
   "python": {
-    "version": "3.12.6",
+    "version": "3.14.11",
     "package_manager": {
       "name": "pip",
       "version": "25.3",
@@ -20,36 +20,36 @@
   },
   "environment": {
     "python": {
-      "requires": "~=3.12.0"
+      "requires": "~=3.14.0"
     }
   },
   "files": {
     "requirements.txt": {
-      "checksum": "c5fe4295af1170413c7921f5f5e4f9f1"
+      "checksum": "c75e34a16fecbbde47a2c39b93293102"
     },
     ".gitignore": {
-      "checksum": "fc521f01b0133ce91425504af753c558"
+      "checksum": "06d306ff933a023ca365a9fbf6589381"
     },
     ".internal.yml": {
-      "checksum": "1bbb03ba3f712257f6fe0cb838aae61f"
+      "checksum": "933f75ed6f9d60402c5cafb46facf13d"
     },
     ".python-version": {
-      "checksum": "3a5333c73fad4f4e1dc6297c242f4a2a"
+      "checksum": "9e0dac68cad89737967a561061812505"
     },
     "README.html": {
-      "checksum": "fdf6eb726e61f026c61e951021e2b52b"
+      "checksum": "04001bfd0ff4397a5013813acd66f3f0"
     },
     "README.md": {
-      "checksum": "cbefcc794251dd7d49d361c4921e6f86"
+      "checksum": "e4b7bbb70e92541806b77cb8f644333b"
     },
     "_extensions/quarto-ext/lightbox/_extension.yml": {
-      "checksum": "fd3894fee085949228fdad733e53172e"
+      "checksum": "3db0b546785dbeb0117afef962c424bd"
     },
     "_extensions/quarto-ext/lightbox/lightbox.css": {
-      "checksum": "c01ba62eff844fa37093cd893d2c8026"
+      "checksum": "f94b9cae12f142eaf34dc631afa138fc"
     },
     "_extensions/quarto-ext/lightbox/lightbox.lua": {
-      "checksum": "da7f82fe987008cfaf30d8657c7166ae"
+      "checksum": "2ceffdc78094bca8e55b4be6d37cb12d"
     },
     "_extensions/quarto-ext/lightbox/resources/css/glightbox.min.css": {
       "checksum": "9b438b29cef1c212d1c65a877ffc7232"
@@ -61,7 +61,7 @@
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "_quarto.yml": {
-      "checksum": "3a51b61d48af82ee51e48d8a75495705"
+      "checksum": "ab8efbe8e2d5444405b716b3bb917b3f"
     },
     "img/Chengdu-pandas-d10.jpg": {
       "checksum": "55ef49ea2db1762990435c43e2a8dca0"
@@ -82,10 +82,10 @@
       "checksum": "1105422772d95ab055a6c8a2f96c7061"
     },
     "quarto-python-lightbox.qmd": {
-      "checksum": "e94f5a74f40f67a9a1a08cfef79696c4"
+      "checksum": "48260afb44425b6d33f149c8fa2bf8b8"
     },
     "uv.lock": {
-      "checksum": "6532c3e3053fdfe43a7a212258ac9e33"
+      "checksum": "3a6405330f6a1f827087745778c21b02"
     }
   }
 }

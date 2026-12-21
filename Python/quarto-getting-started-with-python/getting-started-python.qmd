@@ -307,6 +307,8 @@ sp500_mini = sp500[(sp500["date"] >= start_date) & (sp500["date"] <= end_date)]
 #### Amazing looking tables with great_tables
 
 ```{python}
+#| eval: false
+# Not run: the _data/ files this example reads are not in the repository
 import polars as pl
 import polars.selectors as cs
 from great_tables import GT, loc, style
@@ -374,7 +376,7 @@ from pins.data import mtcars
 # where environment vars CONNECT_SERVER and CONNECT_API_KEY are set
 board = board_connect()
 
-board.pin_write(mtcars.head(), "lisa.anders/mtcars", type="csv", force_identical_write = TRUE)
+board.pin_write(mtcars.head(), "mtcars", type="csv", force_identical_write = TRUE)
 ```
 
 Read it back with:
@@ -383,7 +385,7 @@ Read it back with:
 # where environment vars CONNECT_SERVER and CONNECT_API_KEY are set
 board = board_connect()
 
-board.pin_read("lisa.anders/mtcars")
+board.pin_read("mtcars")
 ```
 
 When deployed to Connect, an API key will be automatically added into the environment.

@@ -6,7 +6,7 @@
     "entrypoint": ""
   },
   "python": {
-    "version": "3.12.6",
+    "version": "3.14.11",
     "package_manager": {
       "name": "pip",
       "version": "25.3",
@@ -15,36 +15,36 @@
   },
   "environment": {
     "python": {
-      "requires": "~=3.12.0"
+      "requires": "~=3.14.0"
     }
   },
   "files": {
     "requirements.txt": {
-      "checksum": "da91ffcbdaa04ad44e3e6bffec430ffc"
+      "checksum": "cf2a9707ea8019e68bd1fe1e147af554"
     },
     ".internal.yml": {
-      "checksum": "81e06890b833e7d71b2a6d38612512f3"
+      "checksum": "a9fdf100d8a7f7ebc4364c3bd6eb6b28"
     },
     ".python-version": {
-      "checksum": "3a5333c73fad4f4e1dc6297c242f4a2a"
+      "checksum": "9e0dac68cad89737967a561061812505"
     },
     "README.md": {
-      "checksum": "891c9cea391dc73092b9ddabb29f1c75"
+      "checksum": "087905dfbb72be9adf7587f0c2f4739e"
     },
     "bqplot.ipynb": {
-      "checksum": "310df3447b5e345e4b00770a3ad9def3"
+      "checksum": "349f27859d9b3b33bbea128fb79c0973"
     },
     "hash.ipynb": {
-      "checksum": "74779a56d84cfae1c1fbd2378e7af243"
+      "checksum": "2be0375899a7e247ec6669ed59bc1ec5"
     },
     "ipv.ipynb": {
-      "checksum": "c70b1ef784cd6ccc8855ce0b40167227"
+      "checksum": "4b2b7ea2a16af5da31fd1b2ebd5fb342"
     },
     "pyproject.toml": {
       "checksum": "22a5a7cf91ed6a426bb623fea6988979"
     },
     "uv.lock": {
-      "checksum": "29187cf15a4e308219471312be93f378"
+      "checksum": "e723f425c08e970e7d3cbc6e212d6b75"
     },
     "voila.png": {
       "checksum": "7b1b11e04f0ded89a30adc69b86d1834"

@@ -6,7 +6,7 @@
     "entrypoint": "app"
   },
   "python": {
-    "version": "3.12.6",
+    "version": "3.14.11",
     "package_manager": {
       "name": "pip",
       "version": "24.3.1",
@@ -15,10 +15,10 @@
   },
   "files": {
     "requirements.txt": {
-      "checksum": "6c12f7cb89f01bb5aa50640b965419f8"
+      "checksum": "5bbf08fbc17b57f1a8bd50ef674e21b0"
     },
     ".python-version": {
-      "checksum": "90d65f090eeabe4dfd8ccb2ce9d300a2"
+      "checksum": "9e0dac68cad89737967a561061812505"
     },
     "README.md": {
       "checksum": "df61ea728370de27e0589dcd9954f5bc"
@@ -60,7 +60,7 @@
       "checksum": "01a48fac33a8ddac5597a7b6c4df687e"
     },
     "uv.lock": {
-      "checksum": "b65c734d089ea8c25e9f5c5038019b0a"
+      "checksum": "c0f3e9a0b875cd0fa9ae4762f95b53ae"
     }
   }
 }
