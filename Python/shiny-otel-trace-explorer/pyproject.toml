@@ -1,0 +1,10 @@
+[project]
+name = "shiny-otel-trace-explorer"
+version = "0.1.0"
+description = "Shiny for Python app that displays traces from Posit Connect's content traces API"
+readme = "README.md"
+requires-python = "~=3.14.0"
+dependencies = [
+    "posit-sdk>=0.17.0",
+    "shiny>=1.9.0",
+]

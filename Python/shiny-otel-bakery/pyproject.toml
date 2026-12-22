@@ -1,0 +1,13 @@
+[project]
+name = "shiny-otel-bakery"
+version = "0.1.0"
+description = "Shiny for Python app that emits OpenTelemetry traces on Posit Connect"
+readme = "README.md"
+requires-python = "~=3.14.0"
+dependencies = [
+    "shiny>=1.9.0",
+]
+
+[dependency-groups]
+# Local tracing only. Never ship the SDK to Connect: it injects its own.
+dev = ["shiny[otel]>=1.9.0"]
